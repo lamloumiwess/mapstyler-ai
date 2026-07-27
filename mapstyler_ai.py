@@ -75,7 +75,7 @@ THEMES = {
     }
 }
 
-# Paramètres complémentaires utilisés lorsque le thème ne les définit pas explicitement.
+# Extra parameters used when the theme does not define them explicitly.
 for _theme in THEMES.values():
     _theme.setdefault("background", _theme.get("polygon", "#F2F0EB"))
     _theme.setdefault("road_major", _theme.get("line", "#D95F4C"))
@@ -108,92 +108,92 @@ class MapStylerDialog(QDialog):
         self.tabs = QTabWidget()
         layout.addWidget(self.tabs)
 
-        # Onglet Analyse
+        # Analysis tab
         analysis_tab = QWidget()
         analysis_layout = QVBoxLayout(analysis_tab)
         self.report = QTextEdit()
         self.report.setReadOnly(True)
-        self.report.setPlaceholderText("Cliquez sur Analyser pour controler la geometrie.")
+        self.report.setPlaceholderText("Click Analyze to check geometry validity.")
         analysis_layout.addWidget(self.report)
-        self.analyze_button = QPushButton("Analyser la geometrie")
+        self.analyze_button = QPushButton("Analyze geometry")
         analysis_layout.addWidget(self.analyze_button)
-        self.tabs.addTab(analysis_tab, "Analyse")
+        self.tabs.addTab(analysis_tab, "Analysis")
 
-        # Onglet Styles
+        # Styles tab
         style_tab = QWidget()
         style_layout = QVBoxLayout(style_tab)
-        options = QGroupBox("Configuration du style")
+        options = QGroupBox("Style configuration")
         form = QFormLayout(options)
         self.theme_combo = QComboBox()
         self.theme_combo.addItems(THEMES.keys())
-        form.addRow("Theme :", self.theme_combo)
-        self.visible_only = QCheckBox("Traiter uniquement les couches visibles")
+        form.addRow("Theme:", self.theme_combo)
+        self.visible_only = QCheckBox("Process visible layers only")
         self.visible_only.setChecked(True)
         form.addRow(self.visible_only)
-        self.reorder = QCheckBox("Reorganiser intelligemment les couches")
+        self.reorder = QCheckBox("Smart layer reordering")
         self.reorder.setChecked(True)
         form.addRow(self.reorder)
-        self.ask_lines = QCheckBox("Demander le champ de classification pour chaque couche ligne")
+        self.ask_lines = QCheckBox("Ask for the classification field for each line layer")
         self.ask_lines.setChecked(True)
         form.addRow(self.ask_lines)
-        self.disable_labels = QCheckBox("Desactiver toutes les etiquettes")
+        self.disable_labels = QCheckBox("Disable all labels")
         self.disable_labels.setChecked(True)
         form.addRow(self.disable_labels)
         style_layout.addWidget(options)
         row = QHBoxLayout()
-        self.apply_button = QPushButton("Appliquer le style")
-        self.restore_button = QPushButton("Restaurer les styles")
+        self.apply_button = QPushButton("Apply style")
+        self.restore_button = QPushButton("Restore styles")
         row.addWidget(self.apply_button)
         row.addWidget(self.restore_button)
         style_layout.addLayout(row)
         self.tabs.addTab(style_tab, "Styles")
 
-        # Onglet Mise en page
+        # Layout tab
         layout_tab = QWidget()
         layout_form = QFormLayout(layout_tab)
-        self.map_title = QLineEdit("Carte thematique")
+        self.map_title = QLineEdit("Thematic map")
         self.map_subtitle = QLineEdit("")
         self.map_author = QLineEdit("Wassim Lamloumi")
         self.map_source = QLineEdit("")
         self.page_size = QComboBox()
         self.page_size.addItems(["A4", "A3"])
         self.orientation = QComboBox()
-        self.orientation.addItems(["Automatique", "Portrait", "Paysage"])
-        self.layout_name = QLineEdit("MapStyler AI - Carte")
-        layout_form.addRow("Titre :", self.map_title)
-        layout_form.addRow("Sous-titre :", self.map_subtitle)
-        layout_form.addRow("Auteur :", self.map_author)
-        layout_form.addRow("Source :", self.map_source)
-        layout_form.addRow("Format :", self.page_size)
-        layout_form.addRow("Orientation :", self.orientation)
-        layout_form.addRow("Nom de la mise en page :", self.layout_name)
-        self.create_layout_button = QPushButton("Creer / mettre a jour la mise en page")
+        self.orientation.addItems(["Automatic", "Portrait", "Landscape"])
+        self.layout_name = QLineEdit("MapStyler AI - Map")
+        layout_form.addRow("Title:", self.map_title)
+        layout_form.addRow("Subtitle:", self.map_subtitle)
+        layout_form.addRow("Author:", self.map_author)
+        layout_form.addRow("Source:", self.map_source)
+        layout_form.addRow("Page size:", self.page_size)
+        layout_form.addRow("Orientation:", self.orientation)
+        layout_form.addRow("Layout name:", self.layout_name)
+        self.create_layout_button = QPushButton("Create / update layout")
         layout_form.addRow(self.create_layout_button)
-        self.tabs.addTab(layout_tab, "Mise en page")
+        self.tabs.addTab(layout_tab, "Layout")
 
-        # Onglet Export
+        # Export tab
         export_tab = QWidget()
         export_form = QFormLayout(export_tab)
         self.dpi = QComboBox()
         self.dpi.addItems(["150", "300", "600"])
         self.dpi.setCurrentText("300")
         self.export_path = QLineEdit()
-        browse = QPushButton("Parcourir...")
+        browse = QPushButton("Browse...")
         path_row = QHBoxLayout()
         path_row.addWidget(self.export_path)
         path_row.addWidget(browse)
         path_widget = QWidget()
         path_widget.setLayout(path_row)
-        export_form.addRow("Resolution :", self.dpi)
-        export_form.addRow("Fichier PDF :", path_widget)
-        self.export_button = QPushButton("Creer la carte et exporter en PDF")
+        export_form.addRow("Resolution:", self.dpi)
+        export_form.addRow("PDF file:", path_widget)
+        self.export_button = QPushButton("Create map and export to PDF")
         export_form.addRow(self.export_button)
         self.tabs.addTab(export_tab, "Export PDF")
         self.browse_button = browse
 
         self.progress = QProgressBar()
         layout.addWidget(self.progress)
-        self.close_button = QPushButton("Fermer")
+        self.close_button = QPushButton("Close")
         layout.addWidget(self.close_button)
 
 
@@ -303,45 +303,45 @@ class MapStylerAI:
             layer_score = round((layer_valid / layer_total) * 100) if layer_total else 100
             layer_geometry_report.append(
                 f"• {layer.name()} : {layer_score}/100 "
-                f"({layer_valid} valides, {layer_invalid} invalides, {layer_missing} vides)"
+                f"({layer_valid} valid, {layer_invalid} invalid, {layer_missing} empty)"
             )
 
             if self.geometry_name(layer) == "line":
                 suggestion = self.suggest_field(layer)
-                line_suggestions.append(f"• {layer.name()} : {suggestion or 'aucun champ recommandé'}")
+                line_suggestions.append(f"• {layer.name()} : {suggestion or 'no field recommended'}")
 
         geometry_score = round((valid_geometries / total_features) * 100) if total_features else 100
         report = [
-            "DIAGNOSTIC DE LA GÉOMÉTRIE",
+            "GEOMETRY DIAGNOSTIC",
             "",
-            f"Couches vectorielles analysées : {len(layers)}",
-            f"Entités analysées : {total_features}",
-            f"Géométries valides : {valid_geometries}",
-            f"Géométries invalides : {invalid_geometries}",
-            f"Géométries vides ou absentes : {missing_geometries}",
-            f"Score de géométrie : {geometry_score}/100",
+            f"Vector layers analyzed: {len(layers)}",
+            f"Features analyzed: {total_features}",
+            f"Valid geometries: {valid_geometries}",
+            f"Invalid geometries: {invalid_geometries}",
+            f"Empty or missing geometries: {missing_geometries}",
+            f"Geometry score: {geometry_score}/100",
             "",
-            "100/100 signifie que toutes les géométries analysées sont valides.",
-            "Les couches vides n'abaissent pas le score, car elles ne contiennent aucune géométrie à contrôler.",
+            "100/100 means all analyzed geometries are valid.",
+            "Empty layers do not lower the score, since they contain no geometry to check.",
             "",
-            "Résultat par couche :",
+            "Result by layer:",
         ]
-        report.extend(layer_geometry_report or ["• Aucune couche vectorielle détectée"])
+        report.extend(layer_geometry_report or ["• No vector layer detected"])
         report.extend([
             "",
-            f"Couches vides : {empty_layers}",
-            f"Couches sans CRS valide : {no_crs}",
+            f"Empty layers: {empty_layers}",
+            f"Layers without a valid CRS: {no_crs}",
             "",
-            "Classification suggérée pour les lignes :",
+            "Suggested classification for line layers:",
         ])
-        report.extend(line_suggestions or ["• Aucune couche ligne détectée"])
+        report.extend(line_suggestions or ["• No line layer detected"])
         report.extend([
             "",
-            "Recommandations :",
-            "• Utiliser une palette cohérente entre toutes les couches.",
-            "• Conserver deux bleus distincts pour les lacs et les rivières.",
-            "• Classer les lignes par attribut lorsque le champ est pertinent.",
-            "• Restaurer les styles d'origine à tout moment avec le bouton dédié."
+            "Recommendations:",
+            "• Use a consistent color palette across all layers.",
+            "• Keep two distinct blue tones for lakes and rivers.",
+            "• Classify lines by attribute when the field is relevant.",
+            "• Restore the original styles at any time with the dedicated button."
         ])
         self.dialog.report.setPlainText("\n".join(report))
 
@@ -378,12 +378,12 @@ class MapStylerAI:
                 result[layer.id()] = None
                 continue
             suggested = self.suggest_field(layer)
-            options = ["Aucun classement (style unique)"] + fields
+            options = ["No classification (single style)"] + fields
             default_index = options.index(suggested) if suggested in options else 0
             selected, ok = QInputDialog.getItem(
                 self.dialog,
-                "Classification des lignes",
-                f"Couche : {layer.name()}\nChoisissez le champ de classification :",
+                "Line classification",
+                f"Layer: {layer.name()}\nChoose the classification field:",
                 options,
                 default_index,
                 False
@@ -396,7 +396,7 @@ class MapStylerAI:
     def apply_styles(self):
         layers = self.target_layers()
         if not layers:
-            QMessageBox.warning(self.dialog, "MapStyler AI", "Aucune couche vectorielle à traiter.")
+            QMessageBox.warning(self.dialog, "MapStyler AI", "No vector layer to process.")
             return
         self.save_original_state(layers)
         line_fields = {}
@@ -436,7 +436,7 @@ class MapStylerAI:
             self.reorder_layers(layers)
         self.iface.mapCanvas().setCanvasColor(QColor(theme.get("background", "#F2F0EB")))
         self.iface.mapCanvas().refresh()
-        QMessageBox.information(self.dialog, "MapStyler AI", "Le style professionnel a été appliqué avec succès.")
+        QMessageBox.information(self.dialog, "MapStyler AI", "The professional style has been applied successfully.")
 
     def apply_categorized_line(self, layer, field_name, theme):
         idx = layer.fields().indexOf(field_name)
@@ -483,8 +483,8 @@ class MapStylerAI:
                 root.removeChildNode(node)
 
     def choose_pdf_path(self):
-        default_name = (QgsProject.instance().baseName() or "carte") + ".pdf"
-        path, _ = QFileDialog.getSaveFileName(self.dialog, "Exporter la carte en PDF", default_name, "PDF (*.pdf)")
+        default_name = (QgsProject.instance().baseName() or "map") + ".pdf"
+        path, _ = QFileDialog.getSaveFileName(self.dialog, "Export map to PDF", default_name, "PDF (*.pdf)")
         if path:
             if not path.lower().endswith(".pdf"):
                 path += ".pdf"
@@ -495,14 +495,14 @@ class MapStylerAI:
         portrait = (210.0, 297.0) if size == "A4" else (297.0, 420.0)
         extent = self.iface.mapCanvas().extent()
         orientation = self.dialog.orientation.currentText()
-        if orientation == "Paysage" or (orientation == "Automatique" and extent.width() > extent.height()):
+        if orientation == "Landscape" or (orientation == "Automatic" and extent.width() > extent.height()):
             return portrait[1], portrait[0]
         return portrait
 
     def create_layout(self):
         project = QgsProject.instance()
         manager = project.layoutManager()
-        name = self.dialog.layout_name.text().strip() or "MapStyler AI - Carte"
+        name = self.dialog.layout_name.text().strip() or "MapStyler AI - Map"
         old = manager.layoutByName(name)
         if old:
             manager.removeLayout(old)
@@ -522,7 +522,7 @@ class MapStylerAI:
         legend_w = 52.0
 
         title = QgsLayoutItemLabel(layout)
-        title.setText(self.dialog.map_title.text().strip() or "Carte")
+        title.setText(self.dialog.map_title.text().strip() or "Map")
         font = title.font()
         font.setPointSize(18)
         font.setBold(True)
@@ -551,7 +551,7 @@ class MapStylerAI:
         map_item.attemptResize(QgsLayoutSize(page_w - 2 * margin - legend_w - 5, page_h - header_h - footer_h - margin, QgsUnitTypes.LayoutUnit.LayoutMillimeters))
 
         legend = QgsLayoutItemLegend(layout)
-        legend.setTitle("Legende")
+        legend.setTitle("Legend")
         legend.setLinkedMap(map_item)
         legend.setAutoUpdateModel(True)
         legend.setFrameEnabled(True)
@@ -584,11 +584,11 @@ class MapStylerAI:
         author = self.dialog.map_author.text().strip()
         source = self.dialog.map_source.text().strip()
         if author:
-            parts.append("Auteur : " + author)
+            parts.append("Author: " + author)
         if source:
-            parts.append("Source : " + source)
-        parts.append("Projection : " + crs)
-        parts.append("Date : " + date.today().strftime("%d/%m/%Y"))
+            parts.append("Source: " + source)
+        parts.append("Projection: " + crs)
+        parts.append("Date: " + date.today().strftime("%d/%m/%Y"))
         info.setText("\n".join(parts))
         f = info.font()
         f.setPointSize(7)
@@ -598,7 +598,7 @@ class MapStylerAI:
         info.attemptMove(QgsLayoutPoint(page_w - margin - legend_w, page_h - footer_h + 1, QgsUnitTypes.LayoutUnit.LayoutMillimeters))
 
         self.current_layout = layout
-        QMessageBox.information(self.dialog, "MapStyler AI", "La mise en page a ete creee dans le Gestionnaire de mises en page QGIS.")
+        QMessageBox.information(self.dialog, "MapStyler AI", "The layout has been created in the QGIS Layout Manager.")
         return layout
 
     def export_pdf(self):
@@ -615,13 +615,13 @@ class MapStylerAI:
         settings.dpi = int(self.dialog.dpi.currentText())
         result = QgsLayoutExporter(layout).exportToPdf(path, settings)
         if result == QgsLayoutExporter.ExportResult.Success:
-            QMessageBox.information(self.dialog, "MapStyler AI", "PDF cree avec succes :\n" + path)
+            QMessageBox.information(self.dialog, "MapStyler AI", "PDF created successfully:\n" + path)
         else:
-            QMessageBox.critical(self.dialog, "MapStyler AI", "Echec de l'export PDF. Code : " + str(result))
+            QMessageBox.critical(self.dialog, "MapStyler AI", "PDF export failed. Code: " + str(result))
 
     def restore_styles(self):
         if not self.original_styles:
-            QMessageBox.information(self.dialog, "MapStyler AI", "Aucun style d'origine n'a encore été enregistré.")
+            QMessageBox.information(self.dialog, "MapStyler AI", "No original style has been saved yet.")
             return
         project = QgsProject.instance()
         for layer_id, state in self.original_styles.items():
@@ -633,4 +633,4 @@ class MapStylerAI:
             layer.setLabelsEnabled(state["labels_enabled"])
             layer.triggerRepaint()
         self.iface.mapCanvas().refresh()
-        QMessageBox.information(self.dialog, "MapStyler AI", "Les styles d'origine ont été restaurés.")
+        QMessageBox.information(self.dialog, "MapStyler AI", "Original styles have been restored.")
